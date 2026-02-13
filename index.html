@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Surprise for Aswini ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #ffb3c1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background: #fff0f3;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Hearts */
+        .bg-heart {
+            position: absolute;
+            color: var(--soft-pink);
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(110vh) scale(0.5); opacity: 1; }
+            to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        #glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            width: 85%;
+            max-width: 380px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary-pink); font-size: 2rem; }
+        .sub-text { color: #666; margin-bottom: 25px; }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        #yes-btn { background: var(--primary-pink); color: white; }
+        #no-btn { background: #eee; color: #888; transition: 0.1s; }
+
+        .hidden { display: none !important; }
+
+        /* GIF Screen */
+        #gif-page img {
+            width: 200px;
+            border-radius: 15px;
+        }
+
+        /* Final Love Screen */
+        .photo-frame img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-pink);
+            margin-bottom: 15px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        .romantic-msg {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #444;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .happiest-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="glass-card">
+        <div id="ask-page">
+            <div style="font-size: 3rem;">🎁</div>
+            <h1>Aswini...</h1>
+            <p class="sub-text">Will you be my Valentine?<br>You can't say no, of course 😌</p>
+            <div class="btn-group">
+                <button id="yes-btn" onclick="celebrate()">YES! ❤️</button>
+                <button id="no-btn" onmouseover="moveNo()" ontouchstart="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="gif-page" class="hidden">
+            <h1>YAYYYY! 😍</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp2ZnN4eXp2ZnN4eXp2ZnN4eXp2ZnN4eXp2ZnN4eXomZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PWc/149EV8fMJm6p9K/giphy.gif" alt="Funny Celebration">
+            <p>Wait for it...</p>
+        </div>
+
+        <div id="love-page" class="hidden">
+            <div class="photo-frame">
+                <img src="us.jpg" alt="Aswini and Me">
+            </div>
+            <div class="romantic-msg">
+                <span class="happiest-text">Oiii... You just made me the happiest person alive ❤️</span>
+                Thank you for loving me and coming into my life. 
+                I promise to stand by your side, hold your hand, 
+                and love you more with every passing day… 
+                Until my last breath.
+                <br><b>I love you so much!</b>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating Background Hearts
+        function createBgHeart() {
+            const h = document.createElement('div');
+            h.classList.add('bg-heart');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 90 + 'vw';
+            h.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 5000);
+        }
+        setInterval(createBgHeart, 400);
+
+        // Smart "No" Button (Stays inside screen)
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const padding = 50;
+            // Calculate safe bounds
+            const maxX = window.innerWidth - btn.offsetWidth - padding;
+            const maxY = window.innerHeight - btn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // Logic for transitions
+        function celebrate() {
+            // Show Funny GIF Screen
+            document.getElementById('ask-page').classList.add('hidden');
+            document.getElementById('gif-page').classList.remove('hidden');
+
+            // Burst of hearts
+            for(let i=0; i<20; i++) setTimeout(createBgHeart, i*100);
+
+            // Wait 2.5 seconds, then show the photo and text
+            setTimeout(() => {
+                document.getElementById('gif-page').classList.add('hidden');
+                document.getElementById('love-page').classList.remove('hidden');
+                document.body.style.background = "#ffccd5";
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
